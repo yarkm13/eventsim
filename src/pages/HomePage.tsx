@@ -46,7 +46,7 @@ export function HomePage() {
                   <span className="tag tag-past">Coming soon</span>
                   <h3>{g.title}</h3>
                   <p>{g.summary}</p>
-                  <Link to="/suggest" className="button card-button">
+                  <Link to="/contact/suggest" className="button card-button">
                     Suggest your game
                   </Link>
                 </li>

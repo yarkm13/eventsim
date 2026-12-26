@@ -1,6 +1,9 @@
 // Single source of truth for games and events.
 // Also imported by scripts/prerender.ts under plain Node, so keep this file free of
-// imports and of syntax that Node's type stripping cannot erase (enums, JSX...).
+// syntax that Node's type stripping cannot erase (enums, JSX...), and import only files
+// that follow the same rule.
+
+import { contactRoutes } from '../contact/forms.ts';
 
 export interface GameEvent {
   slug: string;
@@ -66,16 +69,12 @@ export function eventStatus(event: GameEvent, today: string): EventStatus {
   return 'active';
 }
 
-/** Public app routes without the base path, so no game may use the slug "suggest". Coming-soon games have no page. */
+/** Public app routes without the base path, so no game may use the slug "contact" or "suggest". Coming-soon games have no page. */
 export function publicRoutes(): { path: string; title: string; description: string }[] {
   const live = games.filter((g) => !g.comingSoon);
   return [
     { path: '/', title: 'Event Simulator', description: 'Work out the real odds behind limited-time game events.' },
-    {
-      path: '/suggest',
-      title: 'Suggest your game | Event Simulator',
-      description: 'Suggest a game event for Event Simulator to cover next.',
-    },
+    ...contactRoutes(),
     ...live.flatMap((g) => [
       { path: `/${g.slug}`, title: `${g.title} events | Event Simulator`, description: g.summary },
       ...g.events.map((e) => ({

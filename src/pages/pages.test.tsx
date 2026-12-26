@@ -3,7 +3,8 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { App } from '../App.tsx';
-import { games } from '../data/catalog.ts';
+import { contactForms, contactPath } from '../contact/forms.ts';
+import { games, publicRoutes } from '../data/catalog.ts';
 import CostumesPage from '../events/costumes/CostumesPage.tsx';
 
 const render = (url: string, page: ReactNode) =>
@@ -23,14 +24,26 @@ describe('pages render', () => {
     ['/duolingo/', 'Dates not confirmed'],
     ['/duolingo/costumes/', 'Loading the simulator'],
     ['/duolingo', 'https://apps.apple.com/'],
-    ['/', 'href="/suggest"'],
-    ['/suggest', 'embedded=true'],
-    ['/suggest/', 'embedded=true'],
+    ['/', 'href="/contact/suggest"'],
+    ['/', 'href="/contact"'],
+    ['/contact/', 'What is it about?'],
+    ['/contact/nope', 'Page not found'],
     ['/more-games', 'Page not found'],
     ['/duolingo/nope', 'Page not found'],
     ['/a/b/c', 'Page not found'],
   ])('%s', (url, text) => {
     expect(render(url, <App />)).toContain(text);
+  });
+
+  it.each(contactForms)('contact form $slug has a card, a page and a route', (form) => {
+    expect(render('/contact', <App />)).toContain(`href="${contactPath(form)}"`);
+    expect(render(`${contactPath(form)}/`, <App />)).toContain(`${form.formUrl}?hl=en&amp;embedded=true`);
+    expect(publicRoutes().map((r) => r.path)).toContain(contactPath(form));
+  });
+
+  it('keeps the contact addresses free of games', () => {
+    expect(games.map((g) => g.slug)).not.toContain('contact');
+    expect(games.map((g) => g.slug)).not.toContain('suggest');
   });
 
   it.each([
