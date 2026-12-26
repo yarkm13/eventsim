@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { NumberField } from '../../components/NumberField.tsx';
+import { countClick } from '../../lib/analytics.ts';
 import { FIELDS, MAX_TOTAL, maxOf, parseNumber, serializeParams, type ParamKey, type Params } from './params.ts';
 
 interface Props {
@@ -15,6 +16,7 @@ export function ParamsPanel({ params, onChange, onReset }: Props) {
   const link = `${window.location.origin}${window.location.pathname}?${serializeParams(params, true)}`;
 
   const copy = async () => {
+    countClick('copy-link-costumes');
     try {
       await navigator.clipboard.writeText(link);
       setCopied({ link, ok: true });

@@ -27,6 +27,10 @@ The base path and site URL come from the Pages settings, so nothing in the code 
 
 GitHub Pages has no rewrites, so `scripts/prerender.ts` writes an HTML file with its own title and description for each route. It takes the routes from `publicRoutes()` in `src/data/catalog.ts`.
 
+## Analytics
+
+`src/lib/analytics.ts` counts page views and a few clicks with GoatCounter, in production builds only. It sets no cookies and sends the page path without the query string. If you fork this project, change `ENDPOINT` there to your own site or remove the `startAnalytics()` call from `src/main.tsx`.
+
 ## Adding a game or event
 
 1. Add the game, or an event inside a game, to `games` in `src/data/catalog.ts`. The slugs become the URL: `/<game>/<event>`. A game with `comingSoon: true` gets a card but no page.

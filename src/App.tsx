@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router';
 import { games } from './data/catalog.ts';
+import { usePageViews } from './lib/analytics.ts';
 import { EventPage } from './pages/EventPage.tsx';
 import { GamePage } from './pages/GamePage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
@@ -11,6 +12,7 @@ export function App() {
   const main = useRef<HTMLElement>(null);
   const path = useLocation().pathname.replace(/\/+$/, '');
   const shownPath = useRef(path);
+  usePageViews(path);
 
   // A new page starts at the top, and screen readers follow; editing parameters does neither.
   useEffect(() => {
@@ -64,6 +66,13 @@ export function App() {
             game shown here. Game names, logos and trademarks belong to their owners.
           </p>
           <p>Everything is calculated in your browser. Results are estimates based on the assumptions on each page.</p>
+          <p>
+            Visits are counted without cookies, using{' '}
+            <a href="https://www.goatcounter.com/" target="_blank" rel="nofollow noopener">
+              GoatCounter
+            </a>
+            . Your simulation settings are not sent.
+          </p>
         </div>
       </footer>
     </>
