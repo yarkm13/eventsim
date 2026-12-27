@@ -1,15 +1,21 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Banner } from '../components/Banner.tsx';
-import { games } from '../data/catalog.ts';
-import { filterByTitle } from '../lib/catalog.ts';
+import { games } from '../games/index.ts';
+import type { Genre } from '../games/types.ts';
+import { filterGames, genresOf } from '../lib/catalog.ts';
 import { plural } from '../lib/format.ts';
 import { usePageTitle } from '../lib/usePageTitle.ts';
+
+const GENRES = [null, ...genresOf(games)];
 
 export function HomePage() {
   usePageTitle('/');
   const [query, setQuery] = useState('');
-  const shown = filterByTitle(games, query);
+  const [genre, setGenre] = useState<Genre | null>(null);
+  const shown = filterGames(games, query, genre);
+  const text = query.trim(); // Never empty when nothing is shown: every genre listed has a game.
+  const filtered = text !== '' || genre !== null;
 
   return (
     <>
@@ -23,42 +29,60 @@ export function HomePage() {
       <div className="wrap section">
         <div className="section-head">
           <h2>Games</h2>
+          <div className="toggles" role="group" aria-label="Filter by genre">
+            {GENRES.map((g) => (
+              <button key={g ?? 'All'} type="button" className="button" aria-pressed={g === genre} onClick={() => setGenre(g)}>
+                {g ?? 'All'}
+              </button>
+            ))}
+          </div>
           <label className="filter">
             <span>Filter by title</span>
             <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Duolingo" />
           </label>
         </div>
         <p className="visually-hidden" role="status">
-          {query.trim() === '' ? '' : `${plural(shown.length, 'game')} found`}
+          {filtered && `${plural(shown.length, 'game')} found`}
         </p>
         {shown.length === 0 ? (
           <div className="empty">
-            <p>No game matches “{query.trim()}”.</p>
-            <button type="button" className="button" onClick={() => setQuery('')}>
-              Clear filter
+            <p>
+              No game matches “{text}”{genre !== null && ` in the genre ${genre}`}.
+            </p>
+            <button
+              type="button"
+              className="button"
+              onClick={() => {
+                setQuery('');
+                setGenre(null);
+              }}
+            >
+              Clear filters
             </button>
           </div>
         ) : (
           <ul className="cards">
-            {shown.map((g) =>
-              g.comingSoon ? (
-                <li key={g.slug} className="card card-muted">
-                  <span className="tag tag-past">Coming soon</span>
-                  <h3>{g.title}</h3>
-                  <p>{g.summary}</p>
-                  <Link to="/suggest" className="button card-button">
-                    Suggest your game
-                  </Link>
-                </li>
-              ) : (
-                <li key={g.slug} className="card card-link">
-                  <span className="tag tag-active">{plural(g.events.length, 'event')}</span>
-                  <h3>
-                    <Link to={`/${g.slug}`}>{g.title}</Link>
-                  </h3>
-                  <p>{g.summary}</p>
-                </li>
-              ),
+            {shown.map((g) => (
+              <li key={g.slug} className={g.comingSoon ? 'card card-muted' : 'card card-link'}>
+                <div className="card-tags">
+                  <span className={g.comingSoon ? 'tag tag-past' : 'tag tag-active'}>
+                    {g.comingSoon ? 'Coming soon' : plural(g.events.length, 'event')}
+                  </span>
+                  <span className="genre">{g.genre}</span>
+                </div>
+                <h3>{g.comingSoon ? g.title : <Link to={`/${g.slug}`}>{g.title}</Link>}</h3>
+                <p>{g.summary}</p>
+              </li>
+            ))}
+            {!filtered && (
+              <li className="card card-muted">
+                <span className="tag tag-past">Coming soon</span>
+                <h3>More games</h3>
+                <p>More games are on the way. Tell us which one to add next.</p>
+                <Link to="/suggest" className="button card-button">
+                  Suggest your game
+                </Link>
+              </li>
             )}
           </ul>
         )}

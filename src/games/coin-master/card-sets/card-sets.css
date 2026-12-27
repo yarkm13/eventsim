@@ -1,0 +1,25 @@
+/* Every class starts with the event's name, because styles of visited pages stay loaded. */
+
+.card-sets-table td {
+  min-width: 84px;
+}
+
+.card-sets-table .card-sets-best {
+  background: var(--tint);
+  font-weight: 650;
+}
+
+.card-sets-best span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .card-sets-table th,
+  .card-sets-table td {
+    min-width: 0;
+    padding-inline: 6px;
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,178 @@
+/* Every class starts with the event's name, because styles of visited pages stay loaded. */
+
+.costumes-advice td,
+.costumes-advice thead tr:last-child th,
+.costumes-advice th[colspan] {
+  text-align: center;
+}
+
+.costumes-advice td {
+  min-width: 84px;
+  padding-inline: 6px;
+  border-left: 2px solid var(--surface);
+}
+
+.costumes-advice td > * {
+  display: block;
+}
+
+.costumes-advice td strong {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.costumes-advice td span {
+  font-size: 0.88rem;
+}
+
+/* Phones: all five duplicate columns fit without scrolling. */
+@media (max-width: 480px) {
+  .costumes-advice th {
+    padding-inline: 6px;
+  }
+
+  .costumes-advice td {
+    min-width: 50px;
+    padding-inline: 2px;
+    font-size: 0.88rem;
+  }
+
+  .costumes-advice td span {
+    font-size: 0.8rem;
+  }
+}
+
+.costumes-advice td.buy {
+  background: var(--tint);
+}
+
+.costumes-advice td.buy strong {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.costumes-advice td.here {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+/* Replay */
+
+.costumes-replay {
+  --fresh: #e2a100;
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.costumes-replay-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.costumes-replay-controls .field {
+  grid-template-columns: auto 110px;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.costumes-replay-controls .field .hint {
+  grid-column: 1 / -1;
+}
+
+.costumes-replay-body {
+  display: grid;
+  gap: 20px;
+}
+
+.costumes-replay-body > * {
+  min-width: 0;
+}
+
+@media (min-width: 700px) {
+  .costumes-replay-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.costumes-pieces {
+  display: grid;
+  gap: 3px;
+}
+
+.costumes-piece {
+  display: block;
+  aspect-ratio: 1;
+  border: 1px solid var(--control);
+  border-radius: 3px;
+  background: var(--sunken);
+}
+
+.costumes-piece-owned,
+.costumes-piece-fresh {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* A shape as well as a colour marks what just arrived. */
+.costumes-piece-fresh {
+  background: radial-gradient(circle, var(--ink) 0 26%, var(--fresh) 30%);
+  border-color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .costumes-replay {
+    --fresh: #f3bd3f;
+  }
+
+  .costumes-piece-fresh {
+    background: radial-gradient(circle, var(--page) 0 26%, var(--fresh) 30%);
+  }
+}
+
+.costumes-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 12px;
+  font-size: 0.88rem;
+}
+
+.costumes-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.costumes-legend .costumes-piece {
+  width: 14px;
+}
+
+.costumes-replay-log {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 200px;
+}
+
+.costumes-replay-log ol {
+  display: grid;
+  gap: 4px;
+  padding-left: 1.4em;
+}
+
+.costumes-replay-end {
+  font-weight: 650;
+}
+
+@media (forced-colors: active) {
+  .costumes-piece-owned {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}

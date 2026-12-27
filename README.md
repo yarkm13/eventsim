@@ -2,7 +2,7 @@
 
 A static web app that simulates limited-time game events: how long a collection takes, what the odds are, and when buying extra pieces is worth it. Everything runs in the browser. There is no backend and no login. Simulation parameters are kept in the URL, so a link reproduces a setup.
 
-This is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by Duolingo.
+This is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by any of the games it covers. Game names and trademarks belong to their owners.
 
 ## Local development
 
@@ -25,7 +25,7 @@ One manual step is needed once: in the repository, open Settings > Pages and set
 
 The base path and site URL come from the Pages settings, so nothing in the code names the domain. After adding or changing a custom domain, run the workflow again: the published build still has the old base path until then.
 
-GitHub Pages has no rewrites, so `scripts/prerender.ts` writes an HTML file with its own title and description for each route. It takes the routes from `publicRoutes()` in `src/data/catalog.ts`.
+GitHub Pages has no rewrites, so `scripts/prerender.ts` writes an HTML file with its own title and description for each route. It takes the routes from `publicRoutes()` in `src/games/index.ts`.
 
 ## Analytics
 
@@ -33,7 +33,20 @@ GitHub Pages has no rewrites, so `scripts/prerender.ts` writes an HTML file with
 
 ## Adding a game or event
 
-1. Add the game, or an event inside a game, to `games` in `src/data/catalog.ts`. The slugs become the URL: `/<game>/<event>`. A game with `comingSoon: true` gets a card but no page.
-2. For an event, create its page component and register it in `src/events/registry.ts`.
+Each game has a folder in `src/games/`, and each event a folder inside its game. The folder names are the slugs and become the URL: `/<game>/<event>`.
 
-Dates are inclusive `YYYY-MM-DD` strings, or `null` when not confirmed. They decide whether an event is shown as active, upcoming or past.
+```
+src/games/<game>/game.ts           title, genre, summary, links, list of events
+src/games/<game>/<event>/event.ts  title, summary, dates
+src/games/<game>/<event>/Page.tsx  the page, as default export
+```
+
+1. For a new game, create `game.ts` and add it to `games` in `src/games/index.ts`. A game with `comingSoon: true` gets a card but no page.
+2. For an event, create `event.ts` and list it in `game.ts`. Then create `Page.tsx`: it is found by its path, so there is nothing to register.
+3. Keep everything only this event needs in its folder: rules, parameters, maths, worker, styles and tests. Start every CSS class with the event's name, because the styles of visited pages stay loaded. Shared maths is in `src/lib/`, shared interface parts in `src/components/`.
+
+`src/games/games.test.ts` checks every game and renders every page without being edited.
+
+`game.ts` and `event.ts` are also read by plain Node when the site is built. They may only import each other and `types.ts`, with the `.ts` extension, and `import type` for types.
+
+Dates are inclusive `YYYY-MM-DD` strings, or `null` when not confirmed. They decide whether an event is shown as active, upcoming or past. An event with `permanent: true`, such as card packs that are always in the game, has no dates and is always active.

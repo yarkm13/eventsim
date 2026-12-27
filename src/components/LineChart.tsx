@@ -8,12 +8,16 @@ export interface Readout {
 interface Props {
   /** Names the chart for screen readers. */
   label: string;
-  /** y at x = 0, 1, 2, ... in days. */
+  /** What one step of the x axis is, in lower case and singular: "day", "pack". */
+  unit: string;
+  /** Title of the x axis: "Days from now", "Packs opened". */
+  xLabel: string;
+  /** y at x = 0, 1, 2, ... */
   values: number[];
   yMax: number;
   formatY: (y: number) => string;
-  /** Values for the tooltip of one day. */
-  describe: (day: number) => Readout[];
+  /** Values for the tooltip of one step. */
+  describe: (step: number) => Readout[];
   refX?: { at: number; label: string };
   refY?: { at: number; label: string };
 }
@@ -31,11 +35,12 @@ export function ticks(max: number, count: number, whole = false): number[] {
   return Array.from({ length: Math.floor(max / step + 1e-9) + 1 }, (_, i) => i * step);
 }
 
-export function LineChart({ label, values, yMax, formatY, describe, refX, refY }: Props) {
+export function LineChart({ label, unit, xLabel, values, yMax, formatY, describe, refX, refY }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(640);
   const [active, setActive] = useState<number | null>(null);
   const lastX = values.length - 1;
+  const name = (step: number) => `${unit.charAt(0).toUpperCase()}${unit.slice(1)} ${step}`;
 
   useLayoutEffect(() => {
     const el = box.current!;
@@ -49,15 +54,15 @@ export function LineChart({ label, values, yMax, formatY, describe, refX, refY }
 
   const plotWidth = width - PAD.left - PAD.right;
   const plotHeight = HEIGHT - PAD.top - PAD.bottom;
-  const x = (day: number) => PAD.left + (day / Math.max(1, lastX)) * plotWidth;
+  const x = (at: number) => PAD.left + (at / Math.max(1, lastX)) * plotWidth;
   const y = (v: number) => PAD.top + (1 - v / (yMax || 1)) * plotHeight;
-  const line = values.map((v, day) => `${day === 0 ? 'M' : 'L'}${x(day).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+  const line = values.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
   const bottom = PAD.top + plotHeight;
 
-  const day = active === null ? null : Math.min(active, lastX);
-  const readout = day === null ? [] : describe(day);
+  const step = active === null ? null : Math.min(active, lastX);
+  const readout = step === null ? [] : describe(step);
   const resting = refX && refX.at <= lastX ? refX.at : lastX;
-  const spoken = day ?? resting;
+  const spoken = step ?? resting;
 
   const onPointer = (e: PointerEvent<HTMLDivElement>) => {
     const left = e.clientX - box.current!.getBoundingClientRect().left;
@@ -88,11 +93,11 @@ export function LineChart({ label, values, yMax, formatY, describe, refX, refY }
       className="chart"
       role="slider"
       tabIndex={0}
-      aria-label={`${label}. Use the arrow keys to read each day.`}
+      aria-label={`${label}. Use the arrow keys to read each ${unit}.`}
       aria-valuemin={0}
       aria-valuemax={lastX}
       aria-valuenow={spoken}
-      aria-valuetext={`Day ${spoken}: ${describe(spoken).map((r) => `${r.label} ${r.value}`).join(', ')}`}
+      aria-valuetext={`${name(spoken)}: ${describe(spoken).map((r) => `${r.label} ${r.value}`).join(', ')}`}
       onPointerMove={onPointer}
       onPointerDown={onPointer}
       onPointerLeave={(e) => e.pointerType === 'mouse' && setActive(null)}
@@ -115,7 +120,7 @@ export function LineChart({ label, values, yMax, formatY, describe, refX, refY }
           </text>
         ))}
         <text x={PAD.left + plotWidth / 2} y={HEIGHT - 6} textAnchor="middle">
-          Days from now
+          {xLabel}
         </text>
         {refX && refX.at <= lastX && (
           <g>
@@ -146,20 +151,20 @@ export function LineChart({ label, values, yMax, formatY, describe, refX, refY }
         )}
         <path className="area" d={`${line}L${x(lastX)} ${bottom}L${x(0)} ${bottom}Z`} />
         <path className="line" d={line} />
-        {day !== null && (
+        {step !== null && (
           <g>
-            <line className="crosshair" x1={x(day)} x2={x(day)} y1={PAD.top} y2={bottom} />
-            <circle className="dot" cx={x(day)} cy={y(values[day]!)} r={5} />
+            <line className="crosshair" x1={x(step)} x2={x(step)} y1={PAD.top} y2={bottom} />
+            <circle className="dot" cx={x(step)} cy={y(values[step]!)} r={5} />
           </g>
         )}
       </svg>
-      {day !== null && (
+      {step !== null && (
         <div
           className="tooltip"
           aria-hidden="true"
-          style={x(day) > width / 2 ? { right: width - x(day) + 12 } : { left: x(day) + 12 }}
+          style={x(step) > width / 2 ? { right: width - x(step) + 12 } : { left: x(step) + 12 }}
         >
-          <span>Day {day}</span>
+          <span>{name(step)}</span>
           {readout.map((r) => (
             <span key={r.label}>
               <strong>{r.value}</strong> {r.label}

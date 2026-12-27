@@ -1,4 +1,4 @@
-import type { Game } from '../data/catalog.ts';
+import type { Game } from '../games/types.ts';
 import { countClick } from '../lib/analytics.ts';
 
 const base = import.meta.env.BASE_URL;

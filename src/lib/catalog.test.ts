@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { games, publicRoutes, type GameEvent } from '../data/catalog.ts';
-import { eventPages } from '../events/registry.ts';
-import { eventDates, filterByTitle, localToday, pageTitle, sortEvents } from './catalog.ts';
+import { eventStatus, publicRoutes } from '../games/index.ts';
+import type { GameEvent } from '../games/types.ts';
+import { daysBetween, eventDates, filterGames, genresOf, localToday, pageTitle, sortEvents } from './catalog.ts';
 
 const event = (slug: string, startsOn: string | null, endsOn: string | null): GameEvent => ({
   slug,
@@ -10,12 +10,27 @@ const event = (slug: string, startsOn: string | null, endsOn: string | null): Ga
   startsOn,
   endsOn,
 });
+const pack: GameEvent = { ...event('pack', null, null), permanent: true };
 
 describe('catalog', () => {
-  it('filters by title, ignoring case and outer spaces', () => {
-    expect(filterByTitle(games, ' DUO ').map((g) => g.slug)).toEqual(['duolingo']);
-    expect(filterByTitle(games, '')).toHaveLength(games.length);
-    expect(filterByTitle(games, 'zzz')).toEqual([]);
+  const games = [
+    { title: 'Duolingo', genre: 'Learning' as const },
+    { title: 'Merge Duo', genre: 'Casual' as const },
+    { title: 'Coins', genre: 'Casual' as const },
+  ];
+
+  it('filters by title, ignoring case and outer spaces, and by genre', () => {
+    const titles = (query: string, genre: Parameters<typeof filterGames>[2]) =>
+      filterGames(games, query, genre).map((g) => g.title);
+    expect(titles(' DUO ', null)).toEqual(['Duolingo', 'Merge Duo']);
+    expect(titles(' ', null)).toHaveLength(3);
+    expect(titles('', 'Casual')).toEqual(['Merge Duo', 'Coins']);
+    expect(titles('duo', 'Casual')).toEqual(['Merge Duo']);
+    expect(titles('coins', 'Learning')).toEqual([]);
+  });
+
+  it('lists each genre once, in alphabetical order', () => {
+    expect(genresOf(games)).toEqual(['Casual', 'Learning']);
   });
 
   it('sorts active, upcoming, past and keeps catalog order inside a group', () => {
@@ -24,10 +39,12 @@ describe('catalog', () => {
       event('upcoming', '2026-07-01', null),
       event('undated', null, null),
       event('last-day', '2026-05-01', '2026-06-15'),
+      pack,
     ];
     expect(sortEvents(events, '2026-06-15').map((e) => `${e.event.slug}:${e.status}`)).toEqual([
       'undated:active',
       'last-day:active',
+      'pack:active',
       'upcoming:upcoming',
       'past:past',
     ]);
@@ -38,15 +55,22 @@ describe('catalog', () => {
     expect(eventDates(event('a', '2026-06-01', null))).toContain('end not confirmed');
   });
 
+  it('shows a permanent event as active and always available', () => {
+    expect(eventStatus(pack, '2026-06-15')).toBe('active');
+    expect(eventDates(pack)).toBe('Always available');
+  });
+
   it('uses the local calendar date', () => {
     expect(localToday(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05');
   });
 
-  it('has a simulator page and a title for every public event', () => {
-    for (const g of games.filter((game) => !game.comingSoon)) {
-      for (const e of g.events) expect(eventPages[`${g.slug}/${e.slug}`]).toBeDefined();
-    }
+  it('has a title for every public route', () => {
     for (const r of publicRoutes()) expect(pageTitle(r.path)).toBe(r.title);
     expect(pageTitle('/nope')).toMatch(/not found/i);
   });
+});
+
+it('counts days between dates, over a change of the clocks too', () => {
+  expect(daysBetween('2026-03-28', '2026-03-30')).toBe(2);
+  expect(daysBetween('2027-01-01', '2026-12-31')).toBe(-1);
 });

@@ -1,0 +1,8 @@
+/* Every class starts with the event's name, because styles of visited pages stay loaded. */
+
+.character-banner-table th:last-child,
+.character-banner-table td:last-child {
+  min-width: 190px;
+  text-align: left;
+  white-space: normal;
+}

@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router';
 import { Banner } from '../components/Banner.tsx';
 import { GameLinks } from '../components/GameLinks.tsx';
-import { games, type EventStatus, type Game } from '../data/catalog.ts';
+import { games } from '../games/index.ts';
+import type { EventStatus, Game } from '../games/types.ts';
 import { eventDates, localToday, sortEvents } from '../lib/catalog.ts';
 import { usePageTitle } from '../lib/usePageTitle.ts';
 import { NotFoundPage } from './NotFoundPage.tsx';

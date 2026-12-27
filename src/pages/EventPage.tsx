@@ -1,7 +1,8 @@
 import { Component, Suspense, type ReactNode } from 'react';
 import { useParams } from 'react-router';
-import { games, type Game, type GameEvent } from '../data/catalog.ts';
-import { eventPages } from '../events/registry.ts';
+import { games } from '../games/index.ts';
+import { eventPages } from '../games/pages.ts';
+import type { Game, GameEvent } from '../games/types.ts';
 import { usePageTitle } from '../lib/usePageTitle.ts';
 import { NotFoundPage } from './NotFoundPage.tsx';
 

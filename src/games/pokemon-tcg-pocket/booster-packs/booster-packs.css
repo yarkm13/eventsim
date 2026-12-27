@@ -1,0 +1,27 @@
+/* Every class starts with the event's name, because styles of visited pages stay loaded. */
+
+.booster-packs-options td {
+  text-align: left;
+  vertical-align: top;
+}
+
+.booster-packs-options thead th {
+  text-align: left;
+}
+
+.booster-packs-options th:first-child {
+  min-width: 170px;
+}
+
+.booster-packs-options td:last-child {
+  min-width: 190px;
+}
+
+.booster-packs-result {
+  display: grid;
+  gap: 14px;
+}
+
+.booster-packs-result > * {
+  min-width: 0;
+}

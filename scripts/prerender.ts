@@ -12,7 +12,7 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { publicRoutes } from '../src/data/catalog.ts';
+import { publicRoutes } from '../src/games/index.ts';
 
 const outDir = resolve(process.argv[2] ?? 'dist');
 /** Origin plus base path without a trailing slash; empty when not deploying. */

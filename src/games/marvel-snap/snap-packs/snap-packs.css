@@ -1,0 +1,10 @@
+/* Every class starts with the event's name, because styles of visited pages stay loaded. */
+
+.snap-packs-here > * {
+  background: var(--tint);
+  font-weight: 650;
+}
+
+.snap-packs-options td {
+  min-width: 92px;
+}

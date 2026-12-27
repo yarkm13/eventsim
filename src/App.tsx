@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router';
-import { games } from './data/catalog.ts';
 import { usePageViews } from './lib/analytics.ts';
 import { EventPage } from './pages/EventPage.tsx';
 import { GamePage } from './pages/GamePage.tsx';
@@ -36,17 +35,11 @@ export function App() {
             </svg>
             Event Simulator
           </Link>
-          <nav aria-label="Games">
+          <nav aria-label="Main">
             <NavLink to="/" end>
               All games
             </NavLink>
-            {games
-              .filter((g) => !g.comingSoon)
-              .map((g) => (
-                <NavLink key={g.slug} to={`/${g.slug}`}>
-                  {g.title}
-                </NavLink>
-              ))}
+            <NavLink to="/suggest">Suggest a game</NavLink>
           </nav>
         </div>
       </header>
