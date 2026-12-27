@@ -227,6 +227,16 @@ a {
   opacity: 0.2;
 }
 
+/* A phone banner is tall and narrow and would show only a slice of the picture, so there the whole picture
+   lies behind the top of the banner and fades into its colour. */
+@media (max-width: 600px) {
+  .banner-art {
+    bottom: auto;
+    height: auto;
+    mask-image: linear-gradient(#000 50%, transparent);
+  }
+}
+
 .banner h1 {
   font-size: clamp(1.9rem, 1.4rem + 2.2vw, 2.9rem);
   letter-spacing: -0.025em;
