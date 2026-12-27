@@ -27,6 +27,7 @@ export default function SnapPacksPage() {
     <>
       <Banner
         title={event.title}
+        pitch={event.pitch}
         crumbs={[
           { to: '/', label: 'All games' },
           { to: `/${game.slug}`, label: game.title },

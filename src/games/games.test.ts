@@ -27,6 +27,11 @@ describe('catalog', () => {
   it.each(live.map((g) => [g.slug, g] as const))('%s is ready to be shown', (slug, game) => {
     expect(game.events.length).toBeGreaterThan(0);
     expect(game.about).not.toBe('');
+    for (const { seoTitle, pitch } of [game, ...game.events]) {
+      // Search results cut off longer titles.
+      expect(seoTitle.length).toBeLessThanOrEqual(55);
+      expect(pitch.text.length).toBeGreaterThan(0);
+    }
     for (const e of game.events) {
       expect(eventFiles[`./${slug}/${e.slug}/event.ts`]?.default).toBe(e);
       if (e.permanent) expect([e.startsOn, e.endsOn]).toEqual([null, null]);
@@ -41,6 +46,9 @@ describe('event pages with default parameters', () => {
     const { default: Page } = await pageLoaders[path]!();
     const html = renderPage(path, Page);
     expect(html).toContain('<h1>');
+    const [game, event] = path.split('/');
+    const { pitch } = live.find((g) => g.slug === game)!.events.find((e) => e.slug === event)!;
+    expect(html).toContain(pitch.answers![0]!.replaceAll('&', '&amp;'));
     expect(html).not.toMatch(/NaN|Infinity|undefined|\[object Object\]/);
   });
 });

@@ -15,6 +15,14 @@ const game: Game = {
   },
   comingSoon: false,
   events: [snapPacks],
+  seoTitle: 'Marvel Snap pack odds and token calculator',
+  pitch: {
+    heading: 'Spend your Marvel Snap tokens wisely',
+    text: [
+      'Tokens are hard to earn, so make each one count. Here you learn the odds of getting the card you want from a pack, how that compares with buying it and how long saving up takes.',
+      'It is free, needs no account and works on your phone. Enter the cards you miss and your tokens, and get a clear answer before you tap the button.',
+    ],
+  },
 };
 
 export default game;

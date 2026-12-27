@@ -15,6 +15,14 @@ const game: Game = {
   },
   comingSoon: false,
   events: [cardSets],
+  seoTitle: 'Coin Master chest odds calculator',
+  pitch: {
+    heading: 'Complete Coin Master sets for fewer coins',
+    text: [
+      'Stop pouring coins into the wrong chest. Here you compare the chest odds, see which one suits the cards you still miss and learn how many coins to have ready.',
+      'It is free, needs no account and works on your phone. Enter your missing cards and your chest prices, and every coin gets a job.',
+    ],
+  },
 };
 
 export default game;

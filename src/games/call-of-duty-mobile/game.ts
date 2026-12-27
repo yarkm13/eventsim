@@ -14,6 +14,14 @@ const game: Game = {
   },
   comingSoon: false,
   events: [luckyDraw],
+  seoTitle: 'CoD Mobile draw odds and CP cost calculator',
+  pitch: {
+    heading: 'See the true price of a CoD Mobile draw',
+    text: [
+      'The first draw looks cheap. This is where you learn what the whole draw costs before you spend any CP: the odds of the legendary weapon, the price of each step and the total you should be ready for.',
+      'It is free, needs no account and works on your phone. Enter the prices and odds your own game shows, set your budget and decide with open eyes whether to start at all.',
+    ],
+  },
 };
 
 export default game;

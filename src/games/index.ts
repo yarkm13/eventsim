@@ -39,13 +39,13 @@ export function eventStatus(event: GameEvent, today: string): EventStatus {
 export function publicRoutes(): { path: string; title: string; description: string }[] {
   const live = games.filter((g) => !g.comingSoon);
   return [
-    { path: '/', title: 'Event Simulator', description: 'Work out the real odds behind limited-time game events.' },
+    { path: '/', title: 'Game event odds calculator | Event Simulator', description: 'Work out the real odds behind limited-time game events.' },
     ...contactRoutes(),
     ...live.flatMap((g) => [
-      { path: `/${g.slug}`, title: `${g.title} events | Event Simulator`, description: g.summary },
+      { path: `/${g.slug}`, title: `${g.seoTitle} | Event Simulator`, description: g.summary },
       ...g.events.map((e) => ({
         path: `/${g.slug}/${e.slug}`,
-        title: `${e.title}: ${g.title} | Event Simulator`,
+        title: `${e.seoTitle} | Event Simulator`,
         description: e.summary,
       })),
     ]),

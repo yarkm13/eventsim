@@ -56,8 +56,8 @@ The site uses React Router in framework mode with `ssr: false`: `react-router bu
 Each game has a folder in `src/games/`, and each event a folder inside its game. The folder names are the slugs and become the URL: `/<game>/<event>`.
 
 ```
-src/games/<game>/game.ts           title, genre, summary, links, list of events
-src/games/<game>/<event>/event.ts  title, summary, dates
+src/games/<game>/game.ts           title, genre, summary, search title, banner text, links, events
+src/games/<game>/<event>/event.ts  title, summary, search title, banner text, dates
 src/games/<game>/<event>/Page.tsx  the page, as default export without props
 ```
 

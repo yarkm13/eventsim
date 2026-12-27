@@ -230,6 +230,29 @@ a {
   color: var(--banner-ink);
 }
 
+.pitch {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--banner-line);
+}
+
+.pitch h2 {
+  font-size: 1.25rem;
+}
+
+.pitch ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 6px 28px;
+  margin-top: 14px;
+  padding-left: 1.1em;
+  color: var(--banner-ink);
+}
+
+.pitch li::marker {
+  color: var(--brass);
+}
+
 .crumbs {
   margin-bottom: 14px;
   font-size: 0.9rem;

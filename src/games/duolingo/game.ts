@@ -15,6 +15,14 @@ const game: Game = {
   },
   comingSoon: false,
   events: [costumes],
+  seoTitle: 'Duolingo event odds calculator',
+  pitch: {
+    heading: 'Know your Duolingo event before you spend a gem',
+    text: [
+      'Everything you need to judge a Duolingo collection event is here: the real odds behind the random drops, how many days a collection takes and what finishing it is likely to cost in gems. No guesswork and no spreadsheets, just clear numbers you can act on.',
+      'It is free, needs no account and works on your phone. Enter the progress you already have and you get advice for your own collection, not for an average player: keep playing, wait, or buy.',
+    ],
+  },
 };
 
 export default game;

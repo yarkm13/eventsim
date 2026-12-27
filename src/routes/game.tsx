@@ -20,7 +20,7 @@ function Game({ game }: { game: Game }) {
   const today = useToday();
   return (
     <>
-      <Banner title={game.title} crumbs={[{ to: '/', label: 'All games' }]}>
+      <Banner title={game.title} crumbs={[{ to: '/', label: 'All games' }]} pitch={game.pitch}>
         <p className="lead">{game.about}</p>
         <GameLinks game={game} />
       </Banner>

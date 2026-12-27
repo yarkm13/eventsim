@@ -11,6 +11,14 @@ const game: Game = {
   links: { website: 'https://www.keesing.com/brands/farm-merge-valley/' },
   comingSoon: false,
   events: [stickerAlbum],
+  seoTitle: 'Farm Merge Valley sticker album calculator',
+  pitch: {
+    heading: 'Fill your Farm Merge Valley album with a plan',
+    text: [
+      'The album resets, so timing matters. See your odds of filling it, how long packs and vaults take to get you there and whether raffles are worth your duplicates.',
+      'It is free, needs no account and works in your browser, phone included. Enter your missing stickers and stars, and know what to do today, not after the reset.',
+    ],
+  },
 };
 
 export default game;

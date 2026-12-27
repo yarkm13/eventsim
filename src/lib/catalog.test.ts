@@ -7,6 +7,8 @@ const event = (slug: string, startsOn: string | null, endsOn: string | null): Ga
   slug,
   title: slug,
   summary: '',
+  seoTitle: '',
+  pitch: { heading: '', text: [] },
   startsOn,
   endsOn,
 });
@@ -76,11 +78,11 @@ it('counts days between dates, over a change of the clocks too', () => {
 });
 
 it('sortEvents gives no status to a dated event while the date is unknown', () => {
-  const event = { title: '', summary: '', startsOn: null, endsOn: null };
+  const blank = event('', null, null);
   const events = [
-    { ...event, slug: 'dated', endsOn: '2026-01-01' },
-    { ...event, slug: 'open' },
-    { ...event, slug: 'always', permanent: true as const },
+    { ...blank, slug: 'dated', endsOn: '2026-01-01' },
+    { ...blank, slug: 'open' },
+    { ...blank, slug: 'always', permanent: true as const },
   ];
   expect(sortEvents(events, null).map((e) => [e.event.slug, e.status])).toEqual([
     ['dated', null],

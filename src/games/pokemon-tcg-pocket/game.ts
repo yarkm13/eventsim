@@ -15,6 +15,14 @@ const game: Game = {
   },
   comingSoon: false,
   events: [boosterPacks],
+  seoTitle: 'Pokémon TCG Pocket pack odds calculator',
+  pitch: {
+    heading: 'Pack odds made clear for Pokémon TCG Pocket',
+    text: [
+      'Chasing a rare card without knowing the odds is a long road. Here you see how likely each rarity really is, how many booster packs a card takes and how many days of opening that means for you.',
+      'It is free, needs no account and works on your phone. Pick the card you want, enter your pack points and hourglasses, and plan your collection with confidence instead of hoping for the next pack.',
+    ],
+  },
 };
 
 export default game;
