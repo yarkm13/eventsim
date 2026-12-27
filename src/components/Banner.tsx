@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import type { Pitch } from '../games/types.ts';
+import { gameImages } from '../lib/gameImages.ts';
 import { pageLink } from '../lib/links.ts';
 
 interface Props {
@@ -11,8 +12,11 @@ interface Props {
 }
 
 export function Banner({ title, crumbs, children, pitch }: Props) {
+  // A game page and its event pages show the game's picture: the address starts with its slug.
+  const art = gameImages(useLocation().pathname.split('/')[1] ?? '');
   return (
     <section className="banner">
+      {art && <img className="banner-art" src={art.banner} alt="" />}
       <div className="wrap">
         {crumbs && (
           <nav className="crumbs" aria-label="Breadcrumb">

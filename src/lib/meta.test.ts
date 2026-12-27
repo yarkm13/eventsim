@@ -19,7 +19,17 @@ describe('pageMeta', () => {
   });
 
   it('writes no address when the site has none', () => {
-    expect(JSON.stringify(pageMeta('/', ''))).not.toMatch(/canonical|og:url/);
+    expect(JSON.stringify(pageMeta('/duolingo', ''))).not.toMatch(/canonical|og:url|og:image/);
+  });
+
+  it("shares a game page and its event pages with the game's picture", () => {
+    for (const path of ['/duolingo', '/duolingo/costumes']) {
+      expect(pageMeta(path, SITE)).toContainEqual({
+        property: 'og:image',
+        content: expect.stringMatching(/^https:\/\/example\.test\/.*duolingo-og.*\.jpg$/),
+      });
+    }
+    expect(JSON.stringify(pageMeta('/', SITE))).not.toContain('og:image');
   });
 
   it('keeps unknown pages out of search results', () => {

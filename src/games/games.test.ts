@@ -2,6 +2,7 @@
 
 import type { ComponentType } from 'react';
 import { describe, expect, it } from 'vitest';
+import { gameImages } from '../lib/gameImages.ts';
 import { games } from './index.ts';
 import { renderPage } from './renderPage.tsx';
 import type { Game, GameEvent } from './types.ts';
@@ -27,6 +28,7 @@ describe('catalog', () => {
   it.each(live.map((g) => [g.slug, g] as const))('%s is ready to be shown', (slug, game) => {
     expect(game.events.length).toBeGreaterThan(0);
     expect(game.about).not.toBe('');
+    expect(gameImages(slug)).toBeDefined();
     for (const { seoTitle, pitch } of [game, ...game.events]) {
       // Search results cut off longer titles.
       expect(seoTitle.length).toBeLessThanOrEqual(55);

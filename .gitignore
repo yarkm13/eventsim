@@ -1,6 +1,8 @@
 node_modules
 dist
 .react-router
+# Original artwork; web-sized copies are in src/assets/games/.
+images/
 *.local
 .DS_Store
 .claude/

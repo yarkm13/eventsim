@@ -4,7 +4,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { basename, siteDir } from '../site.config.ts';
-import { publicRoutes } from '../src/games/index.ts';
+import { games, publicRoutes } from '../src/games/index.ts';
 import { pageLink } from '../src/lib/links.ts';
 
 const siteUrl = (process.env.VITE_SITE_URL ?? '').replace(/\/+$/, '');
@@ -37,6 +37,11 @@ for (const route of publicRoutes()) {
   }
   if (siteUrl && !html.includes(`rel="canonical" href="${escape(siteUrl + pageLink(route.path))}"`)) {
     fail('has the wrong canonical address');
+  }
+  // Every page of a game is shared with its picture.
+  if (siteUrl && games.some((g) => !g.comingSoon && route.path.split('/')[1] === g.slug)) {
+    const image = /property="og:image" content="([^"]+)"/.exec(html)?.[1];
+    if (!image || !existsSync(join('dist/client', new URL(image).pathname))) fail('has no picture for link previews');
   }
 }
 

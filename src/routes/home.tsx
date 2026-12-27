@@ -4,6 +4,7 @@ import { Banner } from '../components/Banner.tsx';
 import { games } from '../games/index.ts';
 import type { Genre } from '../games/types.ts';
 import { filterGames, genresOf } from '../lib/catalog.ts';
+import { gameImages } from '../lib/gameImages.ts';
 import { pageLink } from '../lib/links.ts';
 import { plural } from '../lib/format.ts';
 
@@ -61,26 +62,44 @@ export default function HomePage() {
           </div>
         ) : (
           <ul className="cards">
-            {shown.map((g) => (
-              <li key={g.slug} className={g.comingSoon ? 'card card-muted' : 'card card-link'}>
-                <div className="card-tags">
-                  <span className={g.comingSoon ? 'tag tag-past' : 'tag tag-active'}>
-                    {g.comingSoon ? 'Coming soon' : plural(g.events.length, 'event')}
-                  </span>
-                  <span className="genre">{g.genre}</span>
-                </div>
-                <h3>{g.comingSoon ? g.title : <Link to={pageLink(`/${g.slug}`)}>{g.title}</Link>}</h3>
-                <p>{g.summary}</p>
-              </li>
-            ))}
+            {shown.map((g, index) => {
+              const art = gameImages(g.slug);
+              return (
+                <li key={g.slug} className={`card game-card ${g.comingSoon ? 'card-muted' : 'card-link'}`}>
+                  <div className="cover">
+                    {art && <img src={art.card} alt="" width={840} height={280} loading={index < 3 ? undefined : 'lazy'} />}
+                    <div className="cover-title">
+                      <h3>{g.comingSoon ? g.title : <Link to={pageLink(`/${g.slug}`)}>{g.title}</Link>}</h3>
+                      {!g.comingSoon && (
+                        <span className="count">
+                          {g.events.length}
+                          <span className="visually-hidden"> {g.events.length === 1 ? 'event' : 'events'}</span>
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <p>{g.summary}</p>
+                  <div className="card-footer">
+                    <span className="genre">{g.genre}</span>
+                    {g.comingSoon && <span className="tag tag-past">Coming soon</span>}
+                  </div>
+                </li>
+              );
+            })}
             {!filtered && (
-              <li className="card card-muted">
-                <span className="tag tag-past">Coming soon</span>
-                <h3>More games</h3>
+              <li className="card game-card card-muted">
+                <div className="cover">
+                  <div className="cover-title">
+                    <h3>More games</h3>
+                  </div>
+                </div>
                 <p>More games are on the way. Tell us which one to add next.</p>
                 <Link to={pageLink('/contact/suggest')} className="button card-button">
                   Suggest your game
                 </Link>
+                <div className="card-footer">
+                  <span className="tag tag-past">Coming soon</span>
+                </div>
               </li>
             )}
           </ul>

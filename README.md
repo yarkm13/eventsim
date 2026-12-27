@@ -61,7 +61,7 @@ src/games/<game>/<event>/event.ts  title, summary, search title, banner text, da
 src/games/<game>/<event>/Page.tsx  the page, as default export without props
 ```
 
-1. For a new game, create `game.ts` and add it to `games` in `src/games/index.ts`. A game with `comingSoon: true` gets a card but no page.
+1. For a new game, create `game.ts` and add it to `games` in `src/games/index.ts`. A game with `comingSoon: true` gets a card but no page. Put its pictures in `src/assets/games/`: `<slug>.webp` for banners (3:1), `<slug>-card.webp` for its card (840×280) and `<slug>-og.jpg` for link previews (1200×630).
 2. For an event, create `event.ts` and list it in `game.ts`. Then create `Page.tsx`, which imports its own `../game.ts` and `./event.ts`: its route comes from the catalog, so there is nothing to register.
 3. Keep everything only this event needs in its folder: rules, parameters, maths, worker, styles and tests. Start every CSS class with the event's name, because all styles share one stylesheet. Shared maths is in `src/lib/`, shared interface parts in `src/components/`.
 
