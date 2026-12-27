@@ -1,10 +1,12 @@
 import { Choice } from '../../../components/Choice.tsx';
 import { SettingsPanel } from '../../../components/SettingsPanel.tsx';
 import { estimateMissing } from './exact.ts';
-import { albumParams, ODDS_PACKS, oddsKeys, type ParamKey, type Params } from './params.ts';
+import { type albumParams, ODDS_PACKS, oddsKeys, type ParamKey, type Params } from './params.ts';
 import { ALBUM_DAYS, albumTiers, PACKS, TIERS } from './rules.ts';
 
 interface Props {
+  /** Its defaults follow the date, so the page passes it in. */
+  spec: typeof albumParams;
   params: Params;
   onChange: (key: ParamKey, value: number) => void;
   onReset: () => void;
@@ -19,7 +21,7 @@ const packHints = Object.fromEntries(
   ]),
 );
 
-export function ParamsPanel({ params, onChange, onReset }: Props) {
+export function ParamsPanel({ spec, params, onChange, onReset }: Props) {
   const fillMissing = (counts: readonly number[]) => TIERS.forEach((t, i) => onChange(t.key, counts[i]!));
   const chooseAlbum = (album: number) => {
     onChange('album', album);
@@ -29,7 +31,7 @@ export function ParamsPanel({ params, onChange, onReset }: Props) {
 
   return (
     <SettingsPanel
-      spec={albumParams}
+      spec={spec}
       params={params}
       onChange={onChange}
       onReset={onReset}

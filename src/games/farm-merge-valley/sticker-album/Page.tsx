@@ -5,7 +5,8 @@ import { Sources } from '../../../components/Sources.tsx';
 import { eventDates } from '../../../lib/catalog.ts';
 import { int, pct } from '../../../lib/format.ts';
 import { useUrlParams } from '../../../lib/useUrlParams.ts';
-import type { EventPageProps } from '../../types.ts';
+import game from '../game.ts';
+import event from './event.ts';
 import { Answer } from './Answer.tsx';
 import { FinishByDay, MissingByDay } from './Charts.tsx';
 import { compare } from './compare.ts';
@@ -17,7 +18,7 @@ import { SOURCES } from './sources.ts';
 import { useSimulation, type Simulation } from './useSimulation.ts';
 import { Vaults } from './Vaults.tsx';
 
-export default function StickerAlbumPage({ game, event }: EventPageProps) {
+export default function StickerAlbumPage() {
   const { params, set, reset } = useUrlParams(albumParams);
   const analysis = useMemo(() => analyse(toPosition(params)), [params]);
   const simulation = useSimulation(analysis, params.players, params.seed);

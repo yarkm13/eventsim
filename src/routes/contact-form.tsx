@@ -1,17 +1,15 @@
 import { useParams } from 'react-router';
 import { Banner } from '../components/Banner.tsx';
-import { contactForms, contactPath, type ContactForm } from '../contact/forms.ts';
-import { usePageTitle } from '../lib/usePageTitle.ts';
-import { NotFoundPage } from './NotFoundPage.tsx';
+import { contactForms, type ContactForm } from '../contact/forms.ts';
+import NotFoundPage from './not-found.tsx';
 
-export function ContactFormPage() {
+export default function ContactFormPage() {
   const { form: slug } = useParams();
   const form = contactForms.find((f) => f.slug === slug);
   return form ? <Form form={form} /> : <NotFoundPage />;
 }
 
 function Form({ form }: { form: ContactForm }) {
-  usePageTitle(contactPath(form));
   // hl=en: otherwise Google picks the form's button language from the visitor's location.
   const url = `${form.formUrl}?hl=en`;
   return (

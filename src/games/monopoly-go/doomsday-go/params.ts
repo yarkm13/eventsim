@@ -1,4 +1,4 @@
-import { daysBetween, localToday } from '../../../lib/catalog.ts';
+import { daysBetween } from '../../../lib/catalog.ts';
 import { defineParams, type Field, type Values } from '../../../lib/params.ts';
 import event from './event.ts';
 import { ALBUM_DAYS, albumTiers, FIRST_ALBUM, ODDS, PACKS, TIERS } from './rules.ts';
@@ -48,7 +48,8 @@ const ownFields = {
     label: 'Days left',
     min: 0,
     max: ALBUM_DAYS,
-    fallback: Math.min(ALBUM_DAYS, Math.max(0, daysBetween(localToday(), event.endsOn!))),
+    // The whole album: what the built HTML shows. albumParamsOn() has the days that remain.
+    fallback: ALBUM_DAYS,
   },
   stars: { label: 'Stars saved', min: 0, max: 5000, fallback: 0 },
   m1: missing(0),
@@ -92,9 +93,10 @@ const tierLimits = Object.fromEntries(
 
 type Key = keyof typeof ownFields | OddsKey | keyof typeof checkFields;
 
-export const albumParams = defineParams<Key>(
-  { ...ownFields, ...oddsFields, ...checkFields },
-  {
+const defineAlbum = (days: number) =>
+  defineParams<Key>(
+    { ...ownFields, days: { ...ownFields.days, fallback: days }, ...oddsFields, ...checkFields },
+    {
     limits: {
       ...tierLimits,
       ...oddsLimits,
@@ -106,7 +108,13 @@ export const albumParams = defineParams<Key>(
       },
     },
   },
-);
+  );
+
+export const albumParams = defineAlbum(ALBUM_DAYS);
+
+/** The parameters with the days left counted from `today` as their default. */
+export const albumParamsOn = (today: string) =>
+  defineAlbum(Math.min(ALBUM_DAYS, Math.max(0, daysBetween(today, event.endsOn!))));
 
 export type ParamKey = (typeof albumParams.keys)[number];
 export type Params = Values<ParamKey>;

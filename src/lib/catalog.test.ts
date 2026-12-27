@@ -74,3 +74,17 @@ it('counts days between dates, over a change of the clocks too', () => {
   expect(daysBetween('2026-03-28', '2026-03-30')).toBe(2);
   expect(daysBetween('2027-01-01', '2026-12-31')).toBe(-1);
 });
+
+it('sortEvents gives no status to a dated event while the date is unknown', () => {
+  const event = { title: '', summary: '', startsOn: null, endsOn: null };
+  const events = [
+    { ...event, slug: 'dated', endsOn: '2026-01-01' },
+    { ...event, slug: 'open' },
+    { ...event, slug: 'always', permanent: true as const },
+  ];
+  expect(sortEvents(events, null).map((e) => [e.event.slug, e.status])).toEqual([
+    ['dated', null],
+    ['open', 'active'],
+    ['always', 'active'],
+  ]);
+});

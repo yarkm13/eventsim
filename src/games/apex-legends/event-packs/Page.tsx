@@ -7,7 +7,8 @@ import { Sources } from '../../../components/Sources.tsx';
 import { eventDates } from '../../../lib/catalog.ts';
 import { dec, finePct, int, pct, plural } from '../../../lib/format.ts';
 import { useUrlParams } from '../../../lib/useUrlParams.ts';
-import type { EventPageProps } from '../../types.ts';
+import game from '../game.ts';
+import event from './event.ts';
 import { advise } from './advice.ts';
 import { compare } from './compare.ts';
 import { analyse, type Analysis, type Chase } from './exact.ts';
@@ -20,7 +21,7 @@ import { ShardsSection } from './ShardsSection.tsx';
 import { useSimulation } from './useSimulation.ts';
 import { itemName } from './words.ts';
 
-export default function EventPacksPage({ game, event }: EventPageProps) {
+export default function EventPacksPage() {
   const { params, set, reset } = useUrlParams(packParams);
   const analysis = useMemo(() => analyse(params), [params]);
   const { chase } = analysis.wanted;

@@ -15,11 +15,19 @@ export function genresOf(games: Pick<Game, 'genre'>[]): Genre[] {
 
 const ORDER: Record<EventStatus, number> = { active: 0, upcoming: 1, past: 2 };
 
+/** Without `today`, only what holds on every date: null for an event whose dates decide. */
+function knownStatus(event: GameEvent, today: string | null): EventStatus | null {
+  if (today !== null) return eventStatus(event, today);
+  return event.permanent || (event.startsOn === null && event.endsOn === null) ? 'active' : null;
+}
+
 /** Active first, then upcoming, then past; catalog order is kept inside each group. */
-export function sortEvents(events: GameEvent[], today: string): { event: GameEvent; status: EventStatus }[] {
+export function sortEvents(events: GameEvent[], today: string): { event: GameEvent; status: EventStatus }[];
+export function sortEvents(events: GameEvent[], today: string | null): { event: GameEvent; status: EventStatus | null }[];
+export function sortEvents(events: GameEvent[], today: string | null) {
   return events
-    .map((event) => ({ event, status: eventStatus(event, today) }))
-    .sort((a, b) => ORDER[a.status] - ORDER[b.status]);
+    .map((event) => ({ event, status: knownStatus(event, today) }))
+    .sort((a, b) => ORDER[a.status ?? 'active'] - ORDER[b.status ?? 'active']);
 }
 
 /** The player's local calendar date as YYYY-MM-DD. */

@@ -3,7 +3,8 @@ import { Banner } from '../../../components/Banner.tsx';
 import { eventDates } from '../../../lib/catalog.ts';
 import { num, pct } from '../../../lib/format.ts';
 import { useUrlParams } from '../../../lib/useUrlParams.ts';
-import type { EventPageProps } from '../../types.ts';
+import game from '../game.ts';
+import event from './event.ts';
 import { advise, switches } from './advice.ts';
 import { analyse, type Analysis } from './analysis.ts';
 import { ChanceChart } from './ChanceChart.tsx';
@@ -27,7 +28,7 @@ function disputedBest(p: Params, a: Analysis): string | null {
   return other && other.id !== a.best?.id ? other.name : null;
 }
 
-export default function CardSetsPage({ game, event }: EventPageProps) {
+export default function CardSetsPage() {
   const { params, set, reset } = useUrlParams(cardSetsParams);
   const analysis = useMemo(() => analyse(params), [params]);
   const disputed = useMemo(() => disputedBest(params, analysis), [params, analysis]);

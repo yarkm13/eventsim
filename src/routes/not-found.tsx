@@ -1,9 +1,7 @@
 import { Link } from 'react-router';
 import { Banner } from '../components/Banner.tsx';
-import { usePageTitle } from '../lib/usePageTitle.ts';
 
-export function NotFoundPage() {
-  usePageTitle('');
+export default function NotFoundPage() {
   return (
     <>
       <Banner title="Page not found">

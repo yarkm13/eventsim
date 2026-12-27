@@ -1,0 +1,30 @@
+# The host needs only Docker.
+#
+#   docker compose up --build                        dev server on http://localhost:5273/
+#   docker compose run --rm app npm run typecheck
+#   docker compose run --rm app npm test
+#   docker compose run --rm app npm run build        writes dist/client/ and checks the pages
+#   docker compose run --rm app npm ci               after package-lock.json changes
+#
+# The build as GitHub Pages serves it, on http://localhost:4273/eventsim/:
+#   BASE_PATH=/eventsim docker compose run --rm -p 127.0.0.1:4273:4173 app \
+#     sh -c 'npm run build && npm run preview -- --host 0.0.0.0'
+
+services:
+  app:
+    build: .
+    image: eventsim-dev
+    init: true
+    command: npm run dev -- --host 0.0.0.0 --port 5173 --strictPort
+    ports:
+      - '127.0.0.1:${PORT:-5273}:5173'
+    environment:
+      BASE_PATH: ${BASE_PATH:-/}
+      VITE_SITE_URL: ${VITE_SITE_URL:-}
+    volumes:
+      - .:/app
+      # Linux builds of the dependencies; the host's node_modules stays out of the container.
+      - node_modules:/app/node_modules
+
+volumes:
+  node_modules:

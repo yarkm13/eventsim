@@ -1,13 +1,19 @@
 // Covers every game and event by itself: nothing to edit here when one is added.
 
+import type { ComponentType } from 'react';
 import { describe, expect, it } from 'vitest';
 import { games } from './index.ts';
-import { eventPages, pageLoaders } from './pages.ts';
 import { renderPage } from './renderPage.tsx';
 import type { Game, GameEvent } from './types.ts';
 
 const gameFiles = import.meta.glob<{ default: Game }>('./*/game.ts', { eager: true });
 const eventFiles = import.meta.glob<{ default: GameEvent }>('./*/*/event.ts', { eager: true });
+
+const pageFiles = import.meta.glob<{ default: ComponentType }>('./*/*/Page.tsx');
+/** Keyed `game/event`. */
+const pageLoaders = Object.fromEntries(
+  Object.entries(pageFiles).map(([file, load]) => [file.slice('./'.length, -'/Page.tsx'.length), load]),
+);
 
 const live = games.filter((g) => !g.comingSoon);
 const paths = live.flatMap((g) => g.events.map((e) => `${g.slug}/${e.slug}`));
@@ -27,7 +33,6 @@ describe('catalog', () => {
     }
     const pages = Object.keys(pageLoaders).filter((key) => key.startsWith(`${slug}/`));
     expect(pages.sort()).toEqual(game.events.map((e) => `${slug}/${e.slug}`).sort());
-    for (const key of pages) expect(eventPages[key]).toBeDefined();
   });
 });
 

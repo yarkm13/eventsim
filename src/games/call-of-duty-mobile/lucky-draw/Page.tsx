@@ -5,7 +5,8 @@ import { Sources } from '../../../components/Sources.tsx';
 import { eventDates } from '../../../lib/catalog.ts';
 import { finePct, int } from '../../../lib/format.ts';
 import { useUrlParams } from '../../../lib/useUrlParams.ts';
-import type { EventPageProps } from '../../types.ts';
+import game from '../game.ts';
+import event from './event.ts';
 import { the } from './advice.ts';
 import { Answer } from './Answer.tsx';
 import { ChanceByDraw, CostByDraw } from './Charts.tsx';
@@ -19,7 +20,7 @@ import { Options, PriceLevels, PrizeTable } from './Tables.tsx';
 import { useSimulation } from './useSimulation.ts';
 import './lucky-draw.css';
 
-export default function LuckyDrawPage({ game, event }: EventPageProps) {
+export default function LuckyDrawPage() {
   const { params, set, reset } = useUrlParams(luckyDrawParams);
   const analysis = useMemo(() => analyse(params), [params]);
   const cp = useMemo(() => showCp(params.rate), [params.rate]);

@@ -5,7 +5,8 @@ import { Sources } from '../../../components/Sources.tsx';
 import { eventDates } from '../../../lib/catalog.ts';
 import { int, pct } from '../../../lib/format.ts';
 import { useUrlParams } from '../../../lib/useUrlParams.ts';
-import type { EventPageProps } from '../../types.ts';
+import game from '../game.ts';
+import event from './event.ts';
 import { advise, oneIn, onDay } from './advice.ts';
 import { CollectionGoal } from './CollectionGoal.tsx';
 import { OptionsTable } from './OptionsTable.tsx';
@@ -19,7 +20,7 @@ import { SOURCES } from './sources.ts';
 import { useCheck } from './useCheck.ts';
 import './booster-packs.css';
 
-export default function BoosterPacksPage({ game, event }: EventPageProps) {
+export default function BoosterPacksPage() {
   const { params, set, reset } = useUrlParams(packParams);
   const race = useMemo(() => analyseRace(params), [params]);
   const { finished, running } = useCheck(params);

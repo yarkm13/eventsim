@@ -105,7 +105,8 @@ export function LineChart({ label, unit, xLabel, values, yMax, formatY, describe
       onBlur={() => setActive(null)}
       onKeyDown={onKey}
     >
-      <svg width={width} height={HEIGHT} aria-hidden="true">
+      {/* viewBox: the built HTML has the default width, which has to shrink on a phone until it is measured. */}
+      <svg width={width} height={HEIGHT} viewBox={`0 0 ${width} ${HEIGHT}`} aria-hidden="true">
         {ticks(yMax, 5).map((t) => (
           <g key={t}>
             <line className={t === 0 ? 'axis' : 'grid'} x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} />

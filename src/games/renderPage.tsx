@@ -1,18 +1,18 @@
 import type { ComponentType } from 'react';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
-import { games } from './index.ts';
-import type { EventPageProps } from './types.ts';
+import { AfterLoading } from '../lib/useHydrated.ts';
 
-/** For tests: the HTML of an event page, for example renderPage('duolingo/costumes', Page, '?owned=54'). */
-export function renderPage(path: string, Page: ComponentType<EventPageProps>, search = ''): string {
-  const [gameSlug, eventSlug] = path.split('/');
-  const game = games.find((g) => g.slug === gameSlug);
-  const event = game?.events.find((e) => e.slug === eventSlug);
-  if (!game || !event) throw new Error(`${path} is not in the catalog`);
+/**
+ * For tests: the HTML of an event page as it looks after loading, with the settings of `search` applied,
+ * for example renderPage('duolingo/costumes', Page, '?owned=54').
+ */
+export function renderPage(path: string, Page: ComponentType, search = ''): string {
   return renderToString(
-    <MemoryRouter initialEntries={[`/${path}${search}`]}>
-      <Page game={game} event={event} />
-    </MemoryRouter>,
+    <AfterLoading value={true}>
+      <MemoryRouter initialEntries={[`/${path}${search}`]}>
+        <Page />
+      </MemoryRouter>
+    </AfterLoading>,
   ).replaceAll('<!-- -->', '');
 }

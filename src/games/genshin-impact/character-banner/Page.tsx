@@ -3,7 +3,8 @@ import { Banner } from '../../../components/Banner.tsx';
 import { eventDates } from '../../../lib/catalog.ts';
 import { pct } from '../../../lib/format.ts';
 import { useUrlParams } from '../../../lib/useUrlParams.ts';
-import type { EventPageProps } from '../../types.ts';
+import game from '../game.ts';
+import event from './event.ts';
 import { Answer } from './Answer.tsx';
 import { Background } from './Background.tsx';
 import { analyse } from './exact.ts';
@@ -16,7 +17,7 @@ import { Targets } from './Targets.tsx';
 import { WishChart } from './WishChart.tsx';
 import './character-banner.css';
 
-export default function CharacterBannerPage({ game, event }: EventPageProps) {
+export default function CharacterBannerPage() {
   const { params, set, reset } = useUrlParams(bannerParams);
   const analysis = useMemo(() => analyse(params), [params]);
 

@@ -4,13 +4,12 @@ import { Banner } from '../components/Banner.tsx';
 import { games } from '../games/index.ts';
 import type { Genre } from '../games/types.ts';
 import { filterGames, genresOf } from '../lib/catalog.ts';
+import { pageLink } from '../lib/links.ts';
 import { plural } from '../lib/format.ts';
-import { usePageTitle } from '../lib/usePageTitle.ts';
 
 const GENRES = [null, ...genresOf(games)];
 
-export function HomePage() {
-  usePageTitle('/');
+export default function HomePage() {
   const [query, setQuery] = useState('');
   const [genre, setGenre] = useState<Genre | null>(null);
   const shown = filterGames(games, query, genre);
@@ -70,7 +69,7 @@ export function HomePage() {
                   </span>
                   <span className="genre">{g.genre}</span>
                 </div>
-                <h3>{g.comingSoon ? g.title : <Link to={`/${g.slug}`}>{g.title}</Link>}</h3>
+                <h3>{g.comingSoon ? g.title : <Link to={pageLink(`/${g.slug}`)}>{g.title}</Link>}</h3>
                 <p>{g.summary}</p>
               </li>
             ))}
@@ -79,7 +78,7 @@ export function HomePage() {
                 <span className="tag tag-past">Coming soon</span>
                 <h3>More games</h3>
                 <p>More games are on the way. Tell us which one to add next.</p>
-                <Link to="/contact/suggest" className="button card-button">
+                <Link to={pageLink('/contact/suggest')} className="button card-button">
                   Suggest your game
                 </Link>
               </li>

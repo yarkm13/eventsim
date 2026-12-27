@@ -1,6 +1,6 @@
 // The contact section, in display order. One entry here gives a card on /contact, a page at
-// /contact/<slug>, its title and description, and its prerendered file and sitemap entry.
-// Also imported by scripts/prerender.ts under plain Node, so keep this file free of
+// /contact/<slug>, its title and description, and its built page and sitemap entry.
+// Also imported by scripts/check-build.ts under plain Node, so keep this file free of
 // imports and of syntax that Node's type stripping cannot erase (enums, JSX...).
 
 export interface ContactForm {

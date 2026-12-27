@@ -1,5 +1,5 @@
 // Shapes of the catalog. Together with index.ts, every game.ts and every event.ts this is also loaded
-// by scripts/prerender.ts under plain Node, so these files may only import each other and
+// by scripts/check-build.ts under plain Node, so these files may only import each other and
 // ../contact/forms.ts (same rules), with ".ts" extensions and `import type` for types, and may not use
 // JSX, enums, CSS or import.meta.
 
@@ -33,9 +33,3 @@ export interface Game {
 }
 
 export type EventStatus = 'active' | 'upcoming' | 'past';
-
-/** What every event's Page.tsx receives. */
-export interface EventPageProps {
-  game: Game;
-  event: GameEvent;
-}

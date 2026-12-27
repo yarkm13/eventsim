@@ -5,14 +5,16 @@ import { DataTable } from '../../../components/DataTable.tsx';
 import { LineChart } from '../../../components/LineChart.tsx';
 import { eventDates } from '../../../lib/catalog.ts';
 import { dec, int, pct, plural } from '../../../lib/format.ts';
+import { useToday } from '../../../lib/useHydrated.ts';
 import { useUrlParams } from '../../../lib/useUrlParams.ts';
-import type { EventPageProps } from '../../types.ts';
+import game from '../game.ts';
+import event from './event.ts';
 import { marginPoints, simulatedPct } from '../../../lib/simulated.ts';
 import { advise, bestPlan } from './advice.ts';
 import { compare } from './compare.ts';
 import { analyse, type Analysis } from './exact.ts';
 import { packContents } from './packs.ts';
-import { albumParams, type Params } from './params.ts';
+import { albumParams, albumParamsOn, type Params } from './params.ts';
 import { ParamsPanel } from './ParamsPanel.tsx';
 import { ALBUM_ROLLS, albumTiers, G4, G5, T5, T6 } from './rules.ts';
 import type { SimResult } from './simulate.ts';
@@ -20,8 +22,10 @@ import { SourceList } from './SourceList.tsx';
 import { PackTable, TierTable, VaultSection } from './Tables.tsx';
 import { useSimulation } from './useSimulation.ts';
 
-export default function DoomsdayGoPage({ game, event }: EventPageProps) {
-  const { params, set, reset } = useUrlParams(albumParams);
+export default function DoomsdayGoPage() {
+  const today = useToday();
+  const spec = useMemo(() => (today ? albumParamsOn(today) : albumParams), [today]);
+  const { params, set, reset } = useUrlParams(spec);
   const current = useMemo(() => analyse(params), [params]);
   const { finished, running } = useSimulation(current);
   // Until the new simulation is done, everything shown belongs to the previous settings.
@@ -46,7 +50,7 @@ export default function DoomsdayGoPage({ game, event }: EventPageProps) {
         <KeyOdds params={params} />
       </Banner>
       <div className="wrap section layout">
-        <ParamsPanel params={params} onChange={set} onReset={reset} />
+        <ParamsPanel spec={spec} params={params} onChange={set} onReset={reset} />
         <div className="results">
           <div className={sim && running ? 'results stale' : 'results'}>
             <Answer analysis={analysis} sim={sim} />

@@ -1,12 +1,9 @@
-import react from '@vitejs/plugin-react';
+import { reactRouter } from '@react-router/dev/vite';
 import { defineConfig } from 'vite';
-
-// GitHub project pages live under /<repo>/, custom domains under /.
-// CI passes BASE_PATH from actions/configure-pages; local dev uses "/".
-const raw = process.env.BASE_PATH ?? '/';
-const base = `/${raw.replace(/^\/+|\/+$/g, '')}/`.replace('//', '/');
+import { assetsDir } from './site.config.ts';
 
 export default defineConfig({
-  base,
-  plugins: [react()],
+  plugins: [reactRouter()],
+  // cssCodeSplit: one stylesheet for the whole site, linked from every page.
+  build: { cssCodeSplit: false, assetsDir },
 });

@@ -1,10 +1,9 @@
 import { Link } from 'react-router';
 import { Banner } from '../components/Banner.tsx';
 import { contactForms, contactPath } from '../contact/forms.ts';
-import { usePageTitle } from '../lib/usePageTitle.ts';
+import { pageLink } from '../lib/links.ts';
 
-export function ContactPage() {
-  usePageTitle('/contact');
+export default function ContactPage() {
   return (
     <>
       <Banner title="Contact" crumbs={[{ to: '/', label: 'All games' }]}>
@@ -16,7 +15,7 @@ export function ContactPage() {
           {contactForms.map((f) => (
             <li key={f.slug} className="card card-link">
               <h3>
-                <Link to={contactPath(f)}>{f.title}</Link>
+                <Link to={pageLink(contactPath(f))}>{f.title}</Link>
               </h3>
               <p>{f.summary}</p>
             </li>

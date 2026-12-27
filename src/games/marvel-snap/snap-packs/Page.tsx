@@ -4,7 +4,8 @@ import { ComparisonTable } from '../../../components/ComparisonTable.tsx';
 import { eventDates } from '../../../lib/catalog.ts';
 import { dec, int, pct } from '../../../lib/format.ts';
 import { useUrlParams } from '../../../lib/useUrlParams.ts';
-import type { EventPageProps } from '../../types.ts';
+import game from '../game.ts';
+import event from './event.ts';
 import { advise } from './advice.ts';
 import { BreakEven } from './BreakEven.tsx';
 import { compare } from './compare.ts';
@@ -18,7 +19,7 @@ import { SavingTime } from './SavingTime.tsx';
 import { useSimulation } from './useSimulation.ts';
 import './snap-packs.css';
 
-export default function SnapPacksPage({ game, event }: EventPageProps) {
+export default function SnapPacksPage() {
   const { params, set, reset } = useUrlParams(snapParams);
   const analysis = useMemo(() => analyse(params), [params]);
   const pack = PACKS[params.pack]!;

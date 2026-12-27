@@ -1,0 +1,9 @@
+node_modules
+dist
+.react-router
+.git
+.claude
+.idea
+AGENTS.md
+*.local
+.DS_Store

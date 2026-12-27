@@ -7,7 +7,8 @@ import { eventDates } from '../../../lib/catalog.ts';
 import { quantile } from '../../../lib/distribution.ts';
 import { dec, int, pct, plural, signed } from '../../../lib/format.ts';
 import { useUrlParams } from '../../../lib/useUrlParams.ts';
-import type { EventPageProps } from '../../types.ts';
+import game from '../game.ts';
+import event from './event.ts';
 import { advise } from './advice.ts';
 import { compare } from './compare.ts';
 import { analyse, type Analysis } from './exact.ts';
@@ -18,7 +19,7 @@ import { Replay } from './Replay.tsx';
 import { useSimulation } from './useSimulation.ts';
 import './costumes.css';
 
-export default function CostumesPage({ game, event }: EventPageProps) {
+export default function CostumesPage() {
   const { params, set, reset } = useUrlParams(costumesParams);
   const analysis = useMemo(() => analyse(params), [params]);
   const total = totalPieces(params);

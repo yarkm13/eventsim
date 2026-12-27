@@ -5,7 +5,8 @@ import { Sources } from '../../../components/Sources.tsx';
 import { eventDates } from '../../../lib/catalog.ts';
 import { int, num } from '../../../lib/format.ts';
 import { useUrlParams } from '../../../lib/useUrlParams.ts';
-import type { EventPageProps } from '../../types.ts';
+import game from '../game.ts';
+import event from './event.ts';
 import { needsPacks, simulatedPacks } from './advice.ts';
 import { Answer } from './Answer.tsx';
 import { DustShort, NextLegendary } from './Charts.tsx';
@@ -17,7 +18,7 @@ import { ParamsPanel } from './ParamsPanel.tsx';
 import { LEGENDARY, SOURCES } from './rules.ts';
 import { useSimulation } from './useSimulation.ts';
 
-export default function CardPacksPage({ game, event }: EventPageProps) {
+export default function CardPacksPage() {
   const { params, set, reset } = useUrlParams(packParams);
   const analysis = useMemo(() => analyse(params), [params]);
   const { finished, running } = useSimulation(params, analysis);

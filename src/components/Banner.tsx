@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { pageLink } from '../lib/links.ts';
 
 interface Props {
   title: string;
@@ -15,7 +16,7 @@ export function Banner({ title, crumbs, children }: Props) {
           <nav className="crumbs" aria-label="Breadcrumb">
             {crumbs.map((c) => (
               <span key={c.to}>
-                <Link to={c.to}>{c.label}</Link>
+                <Link to={pageLink(c.to)}>{c.label}</Link>
                 <span aria-hidden="true"> / </span>
               </span>
             ))}
