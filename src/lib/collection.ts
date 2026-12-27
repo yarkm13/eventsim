@@ -68,6 +68,9 @@ export function setCompletion(rules: CollectionRules, maxPacks: number): { cdf: 
   const open = tiers.map((_, t) => t).filter((t) => missing[t]! > 0);
   const states = open.reduce((product, t) => product * (missing[t]! + 1), 1);
   const draws = pack.reduce((sum, s) => sum + s.draws, 0) * maxPacks;
+  // Nothing drawn means nothing changes. It also means no work at all, which would let any number of
+  // states through the limit below, and with it an array too large to allocate.
+  if (draws === 0) return { cdf: new Array<number>(maxPacks + 1).fill(open.length === 0 ? 1 : 0), exact: true };
   if (states * draws * open.length <= MAX_WORK) return { cdf: jointCompletion(rules, open, maxPacks), exact: true };
   const each = open.map((t) => tierCompletion(rules, t, maxPacks));
   return {

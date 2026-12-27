@@ -46,6 +46,14 @@ describe('collection from packs', () => {
     expect(expectedMissing(rules, 5)).toEqual([0, 0]);
   });
 
+  it('allocates nothing when nothing is drawn, however much is missing', () => {
+    // Far more states than fit in any array.
+    const tiers = [1000, 1000, 1000, 1000, 1000, 1000];
+    const never = { cdf: [0, 0], exact: true };
+    expect(setCompletion({ tiers, pack: [] }, 1)).toEqual(never);
+    expect(setCompletion({ tiers, pack: [{ draws: 0, chances: [1] }] }, 1)).toEqual(never);
+  });
+
   it('agrees with random play', () => {
     const rules: CollectionRules = {
       tiers: [6, 4],
