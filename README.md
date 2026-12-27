@@ -27,6 +27,10 @@ The base path and site URL come from the Pages settings, so nothing in the code 
 
 GitHub Pages has no rewrites, so `scripts/prerender.ts` writes an HTML file with its own title and description for each route. It takes the routes from `publicRoutes()` in `src/games/index.ts`.
 
+## Contact section
+
+`/contact` shows a card for every form in `src/contact/forms.ts`. To add one, publish a Google Form and add an entry there with its `/viewform` address: the card, the page at `/contact/<slug>` and its prerendered file follow from the entry. Set `frameHeight` so the whole form fits, and check it again after editing the form.
+
 ## Analytics
 
 `src/lib/analytics.ts` counts page views and a few clicks with GoatCounter, in production builds only. It sets no cookies and sends the page path without the query string. If you fork this project, change `ENDPOINT` there to your own site or remove the `startAnalytics()` call from `src/main.tsx`.

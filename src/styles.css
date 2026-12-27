@@ -303,7 +303,6 @@ a {
   display: block;
   width: 100%;
   max-width: 720px;
-  height: 1080px;
   margin-top: 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -319,6 +318,10 @@ a {
 
 .footer p {
   max-width: 90ch;
+}
+
+.footer a {
+  color: inherit;
 }
 
 .footer p + p {

@@ -79,7 +79,7 @@ export function HomePage() {
                 <span className="tag tag-past">Coming soon</span>
                 <h3>More games</h3>
                 <p>More games are on the way. Tell us which one to add next.</p>
-                <Link to="/suggest" className="button card-button">
+                <Link to="/contact/suggest" className="button card-button">
                   Suggest your game
                 </Link>
               </li>

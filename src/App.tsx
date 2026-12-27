@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react';
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router';
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router';
 import { usePageViews } from './lib/analytics.ts';
+import { ContactFormPage } from './pages/ContactFormPage.tsx';
+import { ContactPage } from './pages/ContactPage.tsx';
 import { EventPage } from './pages/EventPage.tsx';
 import { GamePage } from './pages/GamePage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
-import { SuggestPage } from './pages/SuggestPage.tsx';
 
 export function App() {
   const main = useRef<HTMLElement>(null);
@@ -39,14 +40,17 @@ export function App() {
             <NavLink to="/" end>
               All games
             </NavLink>
-            <NavLink to="/suggest">Suggest a game</NavLink>
+            <NavLink to="/contact/suggest">Suggest a game</NavLink>
           </nav>
         </div>
       </header>
       <main id="main" ref={main} tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/suggest" element={<SuggestPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/contact/:form" element={<ContactFormPage />} />
+          {/* The old address of the suggestion form. */}
+          <Route path="/suggest" element={<Navigate to="/contact/suggest" replace />} />
           <Route path="/:game" element={<GamePage />} />
           <Route path="/:game/:event" element={<EventPage />} />
           <Route path="*" element={<NotFoundPage />} />
@@ -57,6 +61,9 @@ export function App() {
           <p>
             Event Simulator is an unofficial fan project. It is not affiliated with, endorsed by or connected to any
             game shown here. Game names, logos and trademarks belong to their owners.
+          </p>
+          <p>
+            Found an error or have an idea? <Link to="/contact">Contact us</Link>.
           </p>
           <p>Everything is calculated in your browser. Results are estimates based on the assumptions on each page.</p>
           <p>

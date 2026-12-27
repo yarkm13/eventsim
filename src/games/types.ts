@@ -1,6 +1,7 @@
 // Shapes of the catalog. Together with index.ts, every game.ts and every event.ts this is also loaded
-// by scripts/prerender.ts under plain Node, so these files may only import each other, with ".ts"
-// extensions and `import type` for types, and may not use JSX, enums, CSS or import.meta.
+// by scripts/prerender.ts under plain Node, so these files may only import each other and
+// ../contact/forms.ts (same rules), with ".ts" extensions and `import type` for types, and may not use
+// JSX, enums, CSS or import.meta.
 
 export type Genre = 'Card game' | 'Casual' | 'Learning' | 'Role-playing' | 'Shooter';
 
